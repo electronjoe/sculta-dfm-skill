@@ -1,0 +1,4 @@
+{
+  "error": "unsupported import extension '.step' (supported: .glb, .obj, .stl). Convert STEP with the optional CLI `sculta-cad import-step part.step --out part.glb`, then use load(\"part.glb\")",
+  "ok": false
+}

@@ -1,0 +1,21 @@
+{
+  "boolean_approximate": false,
+  "clean": false,
+  "contacts": [
+    {
+      "a": "left",
+      "b": "right",
+      "kind": "NearGap",
+      "min_distance": 1.0
+    }
+  ],
+  "findings": [
+    {
+      "code": "GRAZING_GAP",
+      "message": "unintended micro-gap (min_dist=1.00000); seat flush with on()/align() or widen clearance",
+      "part": "left<->right",
+      "severity": "warn"
+    }
+  ],
+  "warnings": []
+}

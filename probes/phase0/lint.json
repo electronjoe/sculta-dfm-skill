@@ -1,0 +1,14 @@
+{
+  "boolean_approximate": false,
+  "clean": true,
+  "contacts": [
+    {
+      "a": "left",
+      "b": "right",
+      "kind": "Disjoint",
+      "min_distance": 1.0
+    }
+  ],
+  "findings": [],
+  "warnings": []
+}

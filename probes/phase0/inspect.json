@@ -1,0 +1,453 @@
+{
+  "elapsed_ms": 0.214917,
+  "features": {
+    "bbox_max": [
+      13.0,
+      4.0,
+      3.0
+    ],
+    "bbox_min": [
+      -6.0,
+      -4.0,
+      0.0
+    ],
+    "center": [
+      3.5,
+      0.0,
+      1.5
+    ],
+    "cylinders": [],
+    "planes": [
+      {
+        "area": 96.0,
+        "bbox_max": [
+          6.0,
+          4.0,
+          3.0
+        ],
+        "bbox_min": [
+          -6.0,
+          -4.0,
+          3.0
+        ],
+        "centroid": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": 3.0,
+        "orientation": "+z",
+        "span": [
+          12.0,
+          8.0,
+          0.0
+        ]
+      },
+      {
+        "area": 96.0,
+        "bbox_max": [
+          6.0,
+          4.0,
+          0.0
+        ],
+        "bbox_min": [
+          -6.0,
+          -4.0,
+          0.0
+        ],
+        "centroid": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "offset": 0.0,
+        "orientation": "-z",
+        "span": [
+          12.0,
+          8.0,
+          0.0
+        ]
+      },
+      {
+        "area": 36.0,
+        "bbox_max": [
+          6.0,
+          4.0,
+          3.0
+        ],
+        "bbox_min": [
+          -6.0,
+          4.0,
+          0.0
+        ],
+        "centroid": [
+          0.0,
+          4.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": 4.0,
+        "orientation": "+y",
+        "span": [
+          12.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 36.0,
+        "bbox_max": [
+          6.0,
+          -4.0,
+          3.0
+        ],
+        "bbox_min": [
+          -6.0,
+          -4.0,
+          0.0
+        ],
+        "centroid": [
+          0.0,
+          -4.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "offset": 4.0,
+        "orientation": "-y",
+        "span": [
+          12.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 24.0,
+        "bbox_max": [
+          6.0,
+          4.0,
+          3.0
+        ],
+        "bbox_min": [
+          6.0,
+          -4.0,
+          0.0
+        ],
+        "centroid": [
+          6.0,
+          0.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": 6.0,
+        "orientation": "+x",
+        "span": [
+          0.0,
+          8.0,
+          3.0
+        ]
+      },
+      {
+        "area": 24.0,
+        "bbox_max": [
+          13.0,
+          2.0,
+          3.0
+        ],
+        "bbox_min": [
+          7.0,
+          -2.0,
+          3.0
+        ],
+        "centroid": [
+          10.0,
+          0.0,
+          3.0
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": 3.0,
+        "orientation": "+z",
+        "span": [
+          6.0,
+          4.0,
+          0.0
+        ]
+      },
+      {
+        "area": 24.0,
+        "bbox_max": [
+          -6.0,
+          4.0,
+          3.0
+        ],
+        "bbox_min": [
+          -6.0,
+          -4.0,
+          0.0
+        ],
+        "centroid": [
+          -6.0,
+          0.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "offset": 6.0,
+        "orientation": "-x",
+        "span": [
+          0.0,
+          8.0,
+          3.0
+        ]
+      },
+      {
+        "area": 24.0,
+        "bbox_max": [
+          13.0,
+          2.0,
+          0.0
+        ],
+        "bbox_min": [
+          7.0,
+          -2.0,
+          0.0
+        ],
+        "centroid": [
+          10.0,
+          0.0,
+          0.0
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "offset": 0.0,
+        "orientation": "-z",
+        "span": [
+          6.0,
+          4.0,
+          0.0
+        ]
+      },
+      {
+        "area": 18.0,
+        "bbox_max": [
+          13.0,
+          2.0,
+          3.0
+        ],
+        "bbox_min": [
+          7.0,
+          2.0,
+          0.0
+        ],
+        "centroid": [
+          10.0,
+          2.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": 2.0,
+        "orientation": "+y",
+        "span": [
+          6.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 18.0,
+        "bbox_max": [
+          13.0,
+          -2.0,
+          3.0
+        ],
+        "bbox_min": [
+          7.0,
+          -2.0,
+          0.0
+        ],
+        "centroid": [
+          10.0,
+          -2.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "offset": 2.0,
+        "orientation": "-y",
+        "span": [
+          6.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 12.0,
+        "bbox_max": [
+          13.0,
+          2.0,
+          3.0
+        ],
+        "bbox_min": [
+          13.0,
+          -2.0,
+          0.0
+        ],
+        "centroid": [
+          13.0,
+          0.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "offset": 13.0,
+        "orientation": "+x",
+        "span": [
+          0.0,
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "area": 12.0,
+        "bbox_max": [
+          7.0,
+          2.0,
+          3.0
+        ],
+        "bbox_min": [
+          7.0,
+          -2.0,
+          0.0
+        ],
+        "centroid": [
+          7.0,
+          0.0,
+          1.5
+        ],
+        "face_count": 2,
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "offset": -7.0,
+        "orientation": "-x",
+        "span": [
+          0.0,
+          4.0,
+          3.0
+        ]
+      }
+    ],
+    "size": [
+      19.0,
+      8.0,
+      3.0
+    ],
+    "surface_area": 420.0,
+    "symmetry": [
+      false,
+      true,
+      true
+    ],
+    "wall_thickness": {
+      "median": 4.999999999999999,
+      "min": 2.9999999999999996,
+      "p01": 2.9999999999999996,
+      "samples": 24
+    }
+  },
+  "invariants": {
+    "bbox_max": [
+      13.0,
+      4.0,
+      3.0
+    ],
+    "bbox_min": [
+      -6.0,
+      -4.0,
+      0.0
+    ],
+    "boundary_edges": 0,
+    "components": 2,
+    "consistent_winding": true,
+    "degenerate_faces": 0,
+    "edges": 36,
+    "euler": 4,
+    "faces": 24,
+    "genus": 0,
+    "nan_verts": 0,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0,
+    "signed_volume": 360.0,
+    "size": [
+      19.0,
+      8.0,
+      3.0
+    ],
+    "surface_area": 420.0,
+    "tags": {
+      "imported": 24
+    },
+    "tris": 24,
+    "verts": 16,
+    "volume": 360.0,
+    "watertight": true
+  },
+  "ok": true,
+  "part": "pair",
+  "text": "OK [0.21ms]\n- pair: V=16 F=24 WT=ok NM=0 B=0 g=0 vol=360.000 bbox=[-6.00,-4.00,0.00]..[13.00,4.00,3.00] size=[19.00,8.00,3.00]\n  tags: imported(24)\nfeatures(pair): size=[19.000,8.000,3.000] center=[3.500,0.000,1.500] sym=YZ wall_min=3.000 wall_p01=3.000 wall_med=5.000 unit=mm\n  planes(12) (top 6 of 12):\n    +z @ z=3.000 area=96.000 center=[0.000,0.000,3.000] span=[12.000,8.000,0.000]\n    -z @ z=0.000 area=96.000 center=[0.000,0.000,0.000] span=[12.000,8.000,0.000]\n    +y @ y=4.000 area=36.000 center=[0.000,4.000,1.500] span=[12.000,0.000,3.000]\n    -y @ y=-4.000 area=36.000 center=[0.000,-4.000,1.500] span=[12.000,0.000,3.000]\n    +x @ x=6.000 area=24.000 center=[6.000,0.000,1.500] span=[0.000,8.000,3.000]\n    +z @ z=3.000 area=24.000 center=[10.000,0.000,3.000] span=[6.000,4.000,0.000]",
+  "unit": "mm"
+}

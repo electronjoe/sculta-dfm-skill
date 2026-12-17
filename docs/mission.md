@@ -2,14 +2,14 @@
 
 You are helping me evaluate **Sculta** (`https://github.com/wrong-nebula/sculta`) as an agentic CAD engine for functional 3D printing, and build a reusable, verification-backed Agent Skill (`SKILL.md` + `references/` + `scripts/` + `evals/`) that adapts best-in-class Design for Manufacturing (DFM) practices to Sculta-Pipe.
 
-## Target Configuration (Edit Before Running)
-- **Primary Printer(s):** [e.g., Bambu Lab P1S / Prusa MK4S / Voron 2.4 - or "Generic 256x256x256 mm enclosed FDM"]
-- **Nozzle & Default Layer Height:** [e.g., 0.4 mm nozzle, 0.20 mm layer height]
-- **Primary Materials:** [e.g., PLA, PETG, PETG-CF, ASA]
-- **Secondary Processes to Support (if any):** [e.g., SLA resin, SLS nylon, or "FDM only for v1"]
-- **Local Slicer CLI Available (optional):** [e.g., OrcaSlicer / Bambu Studio / PrusaSlicer / none]
-- **Target Agent Harness for the Skill:** [e.g., Claude Code / Codex CLI / Cursor / portable agentskills format]
-- **Preferred Scripting Stack for External Checks:** [e.g., Python managed with `uv` (trimesh/numpy), or Rust]
+## Target Configuration
+- **Printer:** Original Prusa MINI+ (owner confirmed). Build volume 180 × 180 × 180 mm.
+- **Nozzle and layers:** Original factory 0.4 mm nozzle. The `0.15mm QUALITY @MINI` preset uses a 0.20 mm first layer and 0.15 mm thereafter.
+- **Material:** PETG (`Prusa PETG @MINI`), matching the last local selection.
+- **Processes:** FDM/FFF filament printing only for v1. Secondary processes are other manufacturing methods such as SLA resin or SLS powder printing. Treat those as background in later research.
+- **Local slicer:** PrusaSlicer 2.9.6 at `/Applications/Original Prusa Drivers/PrusaSlicer.app/Contents/MacOS/PrusaSlicer`. See the [Phase 0 audit](phase0-sculta-audit.md) for the tested invocation.
+- **Agent harness:** Codex.
+- **External checks:** Python managed with `uv`.
 
 ## Operating Rules (Strict)
 1. **Work in gated phases.** At the end of each phase, present a concise evidence-backed summary (commands run, pass/fail outcomes, artifacts created, open gaps) and **STOP for my approval** before starting the next phase.
@@ -54,7 +54,7 @@ Create a `probes/` directory and author, execute (`--strict --critique`), render
 5. **Multi-Part Assembly & Contact Graph:**
    - Two mating parts in one script exported with `--scene`, testing `sculta lint --json` contact graph output for: (a) intentional 0.30 mm clearance gap, (b) touching coplanar faces, and (c) intentional 0.50 mm overlap clash. Document whether `sculta lint` distinguishes clearance from interference accurately.
 6. **Print-in-Place (PIP) Mechanism:**
-   - A single-piece print-in-place knuckle hinge (knuckles + captive pin + cone/taper clearances) with a **0.5 mm x 45-degree bottom chamfer** keeping moving clearances off layer 1, and Z clearances authored as integer multiples of layer height (e.g., 2 layers = 0.40 mm). Test whether Sculta keeps the moving sub-bodies cleanly separated in the exported `.3mf` and whether boolean operations trigger `SCULTA_BOOLEAN_APPROXIMATE`.
+   - A single-piece print-in-place knuckle hinge (knuckles + captive pin + cone/taper clearances) with a **0.5 mm x 45-degree bottom chamfer** keeping moving clearances off layer 1, and Z clearances authored as integer multiples of layer height (e.g., 2 regular layers = 0.30 mm). Test whether Sculta keeps the moving sub-bodies cleanly separated in the exported `.3mf` and whether boolean operations trigger `SCULTA_BOOLEAN_APPROXIMATE`.
 7. **Known Edge-Case Probes:**
    - Test dense curved cuts (e.g., knurled/toothed profiles or gears), `text3d()` embossed/debossed labels (checking case behavior), and `extrude2d()` with inner holes.
 

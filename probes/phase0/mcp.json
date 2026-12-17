@@ -1,0 +1,220 @@
+[
+  {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "capabilities": {
+        "tools": {}
+      },
+      "protocolVersion": "2024-11-05",
+      "serverInfo": {
+        "name": "sculta-mcp",
+        "version": "0.4.7"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+      "tools": [
+        {
+          "description": "Run Sculta-Pipe (strict=true default auto-rolls back; auto-lints; out[] exports + inline PNG).\nSculta-Pipe (Z-up, watertight, default m; scalars persist):\n# starts a comment. // is floor division.\nname = expr | op (multi-line |; _tmp local; del(\"name\"); def f(a=1)=expr; [e for i in range(n)], [e for i in xs], [e for (x,z) in pairs] (a mesh list pipes as its union; [..]+[..]; add/cut/union([..])); len(list or string), sum(numbers); math +-*/ // % sqrt sin cos tan asin acos atan atan2 abs pi; + joins strings and numbers (\"tile_\"+i); last exports; pass --scene (CLI) or scene=true (MCP) to export/render ALL parts).\nPrims (at=(x,y,z)|[...], z0=Z, rot=(rx,ry,rz)):\nbox(sx,sy,sz) cyl(r,h,segs=32,axis=z) [6:k*60deg] cone(r0,r1,h,segs=32) sphere(r,segs=32,rings=) icosphere(r,subdiv=1) torus(R,r,segs=32,rings=) pipe(ro,ri,h)\nrevolve([(r,z),...],segs=32) extrude2d([(x,y),...],z0,z1,holes=) loft([(z,[(x,y),...]),...],t=0) sheet([[(x,y,z),...],...],t=0.02,closed=false) gear(z,m=,h=,bore=)\narc_tube(center=,rx=,rz=,start=-90,end=90,r=) tube([(x,y,z),...],r=) thread(r0,r1,pitch,turns) text3d(\"T\",height=,depth=)\nOps (| or op(m,...); add/cut take at=):\nadd(b,at=) cut(b,at=) intersect(b) mirror(x|y|z) array(n,step) radial(n,r=,axis=z) shell(t,open_top=true) subsurf(levels=1,crease=false)\nbevel(edges,w,segs=1) [vertical|top_rim|bottom_rim|outer_rim|sharp|seam|between(a,b)|all] extrude(faces,d) inset(faces,amt,depth=0) [top|bottom|sides|all]\nmove(x,y,z) rot(rx,ry,rz) scale(sx,sy,sz) align(x|y|z,min|center|max,val) on(base) align_z0(z)\nmat(name,color=(r,g,b[,a]),metallic=0,roughness=0.5,alpha=1,emissive=(r,g,b),transmission=0,double_sided=false) color(r,g,b[,a]) smooth(angle=35) flat() group(path) inst(p,at=,rot=,group=) units(\"mm\") [m|cm|mm|um|in|ft] clearance(a,b) section(part,z) features(part)\nTopics (inspect): deform(solidify,deform) curves(bezier,nurbs,sweep) uv(unwrap,tangents,decimate,vcolor) remesh(remesh,bisect,load) scene(group,inst,decal_anchor)",
+          "inputSchema": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "out": {
+                "description": "Export/render paths (.png returns inline).",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "part": {
+                "type": "string"
+              },
+              "scene": {
+                "description": "All parts.",
+                "type": "boolean"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "strict": {
+                "type": "boolean"
+              },
+              "view": {
+                "enum": [
+                  "quad",
+                  "front",
+                  "back",
+                  "right",
+                  "left",
+                  "top",
+                  "iso"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "type": "object"
+          },
+          "name": "eval"
+        },
+        {
+          "description": "Scene invariants, single-part features, full lint/contacts, or topic spec.",
+          "inputSchema": {
+            "properties": {
+              "lint": {
+                "type": "boolean"
+              },
+              "part": {
+                "type": "string"
+              },
+              "topic": {
+                "description": "Spec topic.",
+                "enum": [
+                  "deform",
+                  "curves",
+                  "uv",
+                  "normals",
+                  "remesh",
+                  "scene"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "inspect"
+        },
+        {
+          "description": "CoW snapshot (eval strict=true already auto-rolls back errors).",
+          "inputSchema": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "checkpoint",
+                  "rollback",
+                  "undo",
+                  "reset"
+                ],
+                "type": "string"
+              },
+              "tag": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "name": "tx"
+        },
+        {
+          "description": "Export .glb/.step/.3mf/.stl/.obj/.svg/.blend/.png (PNGs return inline).",
+          "inputSchema": {
+            "properties": {
+              "part": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "paths": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "scene": {
+                "description": "All parts.",
+                "type": "boolean"
+              },
+              "size": {
+                "description": "PNG px.",
+                "type": "integer"
+              },
+              "view": {
+                "description": "quad|front|back|right|left|top|iso",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "export"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "OK [2.24ms] parts=2 unit=mm\n- left: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=288.000 bbox=[-6.00,-4.00,0.00]..[6.00,4.00,3.00] size=[12.00,8.00,3.00]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\n- right: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=72.000 bbox=[7.00,-2.00,0.00]..[13.00,2.00,3.00] size=[6.00,4.00,3.00]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +left (vol=288.000); +right (vol=72.000)",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "- left: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=288.000 bbox=[-6.00,-4.00,0.00]..[6.00,4.00,3.00] size=[12.00,8.00,3.00]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\nunit=mm\nsync: rev=r1 render=none export=none\nfeatures(left): size=[12.000,8.000,3.000] center=[0.000,0.000,1.500] sym=XYZ wall_min=3.000 wall_p01=3.000 wall_med=8.000 unit=mm\n  planes(6):\n    +z @ z=3.000 area=96.000 center=[0.000,0.000,3.000] span=[12.000,8.000,0.000]\n    -z @ z=0.000 area=96.000 center=[0.000,0.000,0.000] span=[12.000,8.000,0.000]\n    +y @ y=4.000 area=36.000 center=[0.000,4.000,1.500] span=[12.000,0.000,3.000]\n    -y @ y=-4.000 area=36.000 center=[0.000,-4.000,1.500] span=[12.000,0.000,3.000]\n    +x @ x=6.000 area=24.000 center=[6.000,0.000,1.500] span=[0.000,8.000,3.000]\n    -x @ x=-6.000 area=24.000 center=[-6.000,0.000,1.500] span=[0.000,8.000,3.000]",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "OK lint: 0 findings",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "OK checkpoint 'pair' saved (parts=2, rev=r1)",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "result": {
+      "content": [
+        {
+          "text": "OK exported multi-node scene 'mcp.3mf' (2914 bytes, parts=2)",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

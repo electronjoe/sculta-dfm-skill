@@ -1,0 +1,4 @@
+{
+  "error": "unsupported import extension '.3mf' (supported: .glb, .obj, .stl). 3MF is export-only. To reload at the same scale, export .glb from the original model and use the same scene unit.",
+  "ok": false
+}
