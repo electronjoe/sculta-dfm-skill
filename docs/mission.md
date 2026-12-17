@@ -146,3 +146,10 @@ Review the finished skill against conciseness, context efficiency, and zero cont
 3. **Feedback Loop Instructions:** Provide the exact measurement checklist I should report back after printing the coupon so you can populate `skill/profile/tolerances.md` with real-world values for my machine.
 
 **Deliverable:** `evals/ab-comparison-report.md` (vanilla Sculta vs. Sculta DFM Skill scores), rendered previews, and `evals/calibration_coupon.3mf`.
+
+---
+
+## Quick Notes Before Running
+- **Watch the `sculta-print` crate in Phase 0:** Sculta already has an opt-in `crates/sculta-print` crate (`src/dfm.rs` and `src/profiles.rs`) alongside `sculta lint --json` and `sculta inspect`. Inspect that crate first to avoid reinventing overhang or profile checks that can simply be enabled or extended in Rust.
+- **Known v0.4.7 quirks the Phase 1 probes are specifically targeting:** Current Sculta issues include list-of-mesh assignments silently creating zero parts unless wrapped in `union([...])`, `SCULTA_BOOLEAN_APPROXIMATE` strict-mode rejections (exit code 3) on dense curved outlines, `shell()` failing on certain thin gear wall bands, `text3d()` uppercasing lowercase strings, and omitting `--scene` exporting only the last-modified part. Test these up front in Phase 1 so the final `sculta-gotchas.md` is grounded in the exact installed version rather than stale assumptions.
+- **Keep `SKILL.md` thin:** Follow the progressive-disclosure pattern used in `kayaman/skills` — keep the core `SKILL.md` lean so local or smaller models do not burn context on SLA resin rules when designing an FDM bracket.
